@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Talel Alaya</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Tahoma",sans-serif;}
+body{line-height:1.8;background:linear-gradient(to bottom,#d3d3d3,#e5a500,#d3d3d3);color:#101;padding:20px;}
+header{background:linear-gradient(to right,#121212,#333);color:#e48314;padding:20px;text-align:center;margin-bottom:20px;}
+header nav a{color:#fff;margin:0 10px;text-decoration:none;font-weight:bold;}
+header nav a:hover{text-decoration:underline;}
+section{padding:40px 20px;max-width:1000px;margin:auto;}
+h2{text-align:center;margin-bottom:20px;color:#2c3e50;}
+.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);margin:20px auto;}
+.subtitle{color:#555;font-size:.9rem;margin-bottom:10px;}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.project{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1);text-align:center;}
+.project img{width:100%;border-radius:10px;}
+.project a,.contact a{display:inline-block;margin:10px;padding:8px 15px;background:#2c3e50;color:#fff;text-decoration:none;border-radius:5px;}
+.project a:hover,.contact a:hover{background:#34495e;}
+footer{text-align:center;padding:15px;background:#2c3e50;color:#fff;margin-top:20px;}
+
+/* الأعلام المثبتة */
+.flags-fixed {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background: rgba(255,255,255,0.85);
+  padding: 8px 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 9999;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: slideFadeIn 0.8s ease forwards;
+}
+.flags-fixed .flag-container {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 4px;
+  transition: transform 0.3s, border 0.3s;
+}
+.flags-fixed img {
+  width: 32px;
+  height: 22px;
+  cursor: pointer;
+  display: block;
+  transition: transform 0.3s;
+}
+
+/* Tooltip */
+.flags-fixed .flag-container span {
+  visibility: hidden;
+  opacity: 0;
+  width: max-content;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  position: absolute;
+  top: -34px;
+  right: 50%;
+  transform: translateX(50%) translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.flags-fixed .flag-container:hover span {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(50%) translateY(0);
+}
+
+/* Tooltip حسب اللغة */
+.flags-fixed .flag-container[data-lang="en"]:hover span { background-color:#f8d64e; color:#000; }
+.flags-fixed .flag-container[data-lang="fr"]:hover span { background-color:#6fc1ff; color:#000; }
+.flags-fixed .flag-container[data-lang="ar"]:hover span { background-color:#ff6f61; color:#fff; }
+
+/* Hover & Zoom */
+.flags-fixed .flag-container:hover img {
+  transform: scale(1.2);
+}
+
+/* Ripple Effect */
+.flags-fixed .flag-container::after {
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  width:100px;
+  height:100px;
+  background: rgba(255,255,255,0.5);
+  transform: scale(0);
+  opacity:0;
+  pointer-events:none;
+  transition: transform 0.5s, opacity 0.8s;
+  left:50%; top:50%;
+  transform-origin:center;
+}
+.flags-fixed .flag-container.ripple::after {
+  transform: scale(1);
+  opacity:0.4;
+}
+
+/* Selected Language */
+.flags-fixed .flag-container.selected { border:2px solid #333; }
+
+@keyframes slideFadeIn { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+</style>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage:'en', includedLanguages:'en,ar,fr'}, 'google_translate_element');
+}
+function doGTranslate(lang_pair){
+  if(lang_pair.value) lang_pair=lang_pair.value;
+  if(lang_pair=='') return;
+  var lang=lang_pair.split('|')[1];
+  var select=document.querySelector('select.goog-te-combo');
+  if(select && select.options){
+    for(var i=0;i<select.options.length;i++){
+      if(select.options[i].value==lang){
+        select.selectedIndex=i;
+        select.dispatchEvent(new Event('change'));
+        break;
+      }
+    }
+  }
+  // Update selected class
+  document.querySelectorAll('.flag-container').forEach(f=>f.classList.remove('selected'));
+  document.querySelector('.flag-container[data-lang="'+lang+'"]').classList.add('selected');
+}
+
+// Ripple Effect
+document.addEventListener('DOMContentLoaded', ()=> {
+  const flags = document.querySelectorAll('.flag-container');
+  flags.forEach(flag=>{
+    flag.addEventListener('click', e=>{
+      flag.classList.remove('ripple');
+      void flag.offsetWidth; // reflow
+      flag.classList.add('ripple');
+    });
+  });
+});
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+
+<div class="flags-fixed">
+  <div class="flag-container selected" data-lang="en">
+    <img src="https://flagcdn.com/gb.svg" alt="English" onclick="doGTranslate('en|en')">
+    <span>English</span>
+  </div>
+  <div class="flag-container" data-lang="fr">
+    <img src="https://flagcdn.com/fr.svg" alt="Français" onclick="doGTranslate('en|fr')">
+    <span>Français</span>
+  </div>
+  <div class="flag-container" data-lang="ar">
+    <img src="https://flagcdn.com/tn.svg" alt="العربية" onclick="doGTranslate('en|ar')">
+    <span>العربية</span>
+  </div>
+</div>
+
+<div id="google_translate_element" style="display:none;"></div>
+
+<header>
+<h1>Talel Alaya</h1>
+<p>Frontend Developer | HTML & CSS</p>
+<nav>
+  <a href="#about">About Me</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section id="about">
+<h2>About Me</h2>
+<article class="card">
+  <h3>👋 Hello! I'm Talel Alaya</h3>
+  <p class="subtitle">A freelance web UI designer — I work with HTML & CSS to build simple and beautiful user experiences.</p>
+  <p>I create modern, responsive, and user-friendly websites with a strong focus on <strong>simplicity, aesthetics, and usability</strong>.</p>
+  <p>✨ If you’re looking for someone committed, detail-oriented, and able to deliver high-quality work on time — I’m here to help you bring your idea online.</p>
+</article>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects">
+  <div class="project">
+    <img src="https://via.placeholder.com/400x200" alt="Project 1">
+    <h3>Project 1</h3>
+    <p>Short description of the project.</p>
+    <a href="#">Live Demo</a>
+    <a href="#">Source Code</a>
+  </div>
+  <div class="project">
+    <img src="https://via.placeholder.com/400x200" alt="Project 2">
+    <h3>Project 2</h3>
+    <p>Short description of the project.</p>
+    <a href="#">Live Demo</a>
+    <a href="#">Source Code</a>
+  </div>
+  <div class="project">
+    <img src="https://via.placeholder.com/400x200" alt="Project 3">
+    <h3>Project 3</h3>
+    <p>Short description of the project.</p>
+    <a href="#">Live Demo</a>
+    <a href="#">Source Code</a>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="contact">
+  <a href="mailto:talale.alaya7@gmail.com">📧 Email Me</a>
+  <a href="https://github.com/talelalaya" target="_blank">GitHub</a>
+  <a href="https://linkedin.com/in/talelalaya" target="_blank">LinkedIn</a>
+  <a href="tel:+21650400569">📞 +216 50 400 569</a>
+</div>
+</section>
+
+<footer>
+<p>2025 - Portfolio by Talel Alaya</p>
+</footer>
+
+</body>
+</html>
+
